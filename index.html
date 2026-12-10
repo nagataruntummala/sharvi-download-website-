@@ -1,0 +1,3329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080713">
+  <meta name="description" content="Meet Sharvi — one intelligent space for your reminders, payments, EMIs, recharges, important dates, and everyday life.">
+  <link rel="icon" type="image/jpeg" href="assets/sharvi-logo.jpg">
+  <title>SHARVI — Your Life. Organized.</title>
+
+  <!-- Google Fonts: Onest -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CDN Import Map for Lenis Smooth Scroll -->
+  <script type="importmap">
+    {
+      "imports": {
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.mjs"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-dark: #080713;
+      --bg-purple: #100C20;
+      --bg-surface: #141026;
+      --bg-surface-hover: #1B1534;
+      --accent: #8B35FF;
+      --accent-neon: #B65CFF;
+      --lavender: #CDB5FF;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A8A1B8;
+      --text-muted: #756D8A;
+
+      --border-hairline: rgba(205, 181, 255, 0.12);
+      --border-glow: rgba(182, 92, 255, 0.36);
+      --glass-bg: rgba(16, 12, 32, 0.68);
+      --glass-light: rgba(205, 181, 255, 0.05);
+
+      --gutter: clamp(1.25rem, 4vw, 4.5rem);
+      --container-max: 90rem;
+      --section-py: clamp(5.5rem, 11vw, 10.5rem);
+
+      --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+      --header-h: 5rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: auto;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.55;
+      overflow-x: clip;
+      position: relative;
+    }
+
+    body.is-locked {
+      overflow: hidden !important;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, a {
+      color: inherit;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-neon);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Subtle atmospheric film grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & LAYOUT UTILITIES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lavender);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 1.5rem;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-neon), transparent);
+      display: inline-block;
+    }
+
+    .display-xl {
+      font-size: clamp(3rem, 7.6vw, 7.25rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+    }
+
+    .display-lg {
+      font-size: clamp(2.4rem, 5.5vw, 5.25rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .display-md {
+      font-size: clamp(1.75rem, 3.2vw, 3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .body-lg {
+      font-size: clamp(1.05rem, 1.35vw, 1.28rem);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .body-sm {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* Alternating section themes */
+    .section-dark {
+      position: relative;
+      background-color: var(--bg-dark);
+      padding-block: var(--section-py);
+      overflow: hidden;
+    }
+
+    .section-purple {
+      position: relative;
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(139, 53, 255, 0.14), transparent 70%),
+        radial-gradient(ellipse 65% 50% at 85% 100%, rgba(182, 92, 255, 0.08), transparent 65%),
+        var(--bg-purple);
+      padding-block: var(--section-py);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    /* Buttons */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      min-height: 3.35rem;
+      padding: 0.9rem 1.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition:
+        background-color 0.4s var(--ease-expo),
+        border-color 0.4s var(--ease-expo),
+        box-shadow 0.4s var(--ease-expo),
+        color 0.3s ease;
+      will-change: transform;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-neon) 100%);
+      color: var(--text-primary);
+      box-shadow:
+        0 10px 30px -10px rgba(139, 53, 255, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary:hover:not([aria-disabled="true"]) {
+      box-shadow:
+        0 18px 42px -10px rgba(182, 92, 255, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(205, 181, 255, 0.04);
+      border: 1px solid rgba(205, 181, 255, 0.24);
+      color: var(--text-primary);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(139, 53, 255, 0.14);
+      border-color: var(--accent-neon);
+    }
+
+    .btn[aria-disabled="true"] {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+      filter: grayscale(0.4);
+    }
+
+    .btn-icon {
+      width: 1.125rem;
+      height: 1.125rem;
+      transition: transform 0.35s var(--ease-expo);
+      flex-shrink: 0;
+    }
+
+    .btn:hover:not([aria-disabled="true"]) .btn-icon--arrow {
+      transform: translateX(3px);
+    }
+
+    .btn:hover:not([aria-disabled="true"]) .btn-icon--down {
+      transform: translateY(2px);
+    }
+
+    /* ==========================================================================
+       3. MOTION & REVEAL PRIMITIVES
+       ========================================================================== */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.06em;
+      margin-bottom: -0.06em;
+    }
+
+    .word-inner {
+      display: inline-block;
+      transform: translateY(112%);
+      opacity: 0;
+      transition:
+        transform 0.95s var(--ease-expo),
+        opacity 0.6s ease;
+      will-change: transform, opacity;
+    }
+
+    .is-revealed .word-inner,
+    .is-loaded .hero-word-animate .word-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(2.25rem);
+      transition:
+        opacity 0.9s var(--ease-expo),
+        transform 0.9s var(--ease-expo);
+      will-change: opacity, transform;
+    }
+
+    [data-reveal="left"] {
+      transform: translateX(-2.25rem);
+    }
+
+    [data-reveal="right"] {
+      transform: translateX(2.25rem);
+    }
+
+    [data-reveal="scale"] {
+      transform: scale(0.95) translateY(1.5rem);
+    }
+
+    [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* ==========================================================================
+       4. CINEMATIC INTRO LOADER
+       ========================================================================== */
+    .intro-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(139, 53, 255, 0.2), transparent 58%),
+        #080713;
+      display: grid;
+      place-items: center;
+      transition: transform 0.85s var(--ease-curtain), visibility 0.85s;
+      will-change: transform;
+    }
+
+    .intro-loader.is-exit {
+      transform: translateY(-100%);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      transition: opacity 0.4s ease, transform 0.55s var(--ease-expo);
+    }
+
+    .intro-loader.is-finishing .loader-inner {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+
+    .loader-logo {
+      width: 4.25rem;
+      height: 4.25rem;
+      border-radius: 1.05rem;
+      overflow: hidden;
+      border: 1px solid rgba(205, 181, 255, 0.25);
+      box-shadow: 0 18px 40px -12px rgba(139, 53, 255, 0.5);
+      opacity: 0;
+      transform: scale(0.92);
+      animation: loaderLogoIn 0.65s var(--ease-expo) 0.04s forwards;
+    }
+
+    .loader-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes loaderLogoIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .loader-wordmark {
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    .loader-wordmark span {
+      display: inline-block;
+      transform: translateY(105%);
+      animation: loaderWordIn 0.7s var(--ease-expo) 0.08s forwards;
+    }
+
+    @keyframes loaderWordIn {
+      to { transform: translateY(0); }
+    }
+
+    .loader-track-wrap {
+      width: min(17rem, 62vw);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .loader-track {
+      width: 100%;
+      height: 2px;
+      background: rgba(205, 181, 255, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .loader-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-neon), var(--lavender));
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .loader-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       5. FIXED NAVIGATION & FULLSCREEN MENU
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      transition:
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        backdrop-filter 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(8, 7, 19, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      z-index: 220;
+    }
+
+    .brand-mark {
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 0.55rem;
+      background: linear-gradient(135deg, rgba(139, 53, 255, 0.3), rgba(182, 92, 255, 0.12));
+      border: 1px solid rgba(205, 181, 255, 0.26);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    @media (min-width: 62rem) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding-block: 0.35rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-neon), var(--lavender));
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.4s var(--ease-expo);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--text-primary);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      z-index: 220;
+    }
+
+    .header-download {
+      display: none;
+      min-height: 2.55rem;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.75rem;
+    }
+
+    @media (min-width: 34rem) {
+      .header-download {
+        display: inline-flex;
+      }
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(205, 181, 255, 0.04);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--border-glow);
+      background: rgba(139, 53, 255, 0.14);
+    }
+
+    .menu-bars {
+      width: 1.1rem;
+      height: 0.65rem;
+      position: relative;
+      display: block;
+    }
+
+    .menu-bars span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform 0.45s var(--ease-expo), top 0.45s var(--ease-expo), opacity 0.25s ease;
+    }
+
+    .menu-bars span:first-child { top: 1px; }
+    .menu-bars span:last-child { top: 8px; }
+
+    .menu-toggle[aria-expanded="true"] .menu-bars span:first-child {
+      top: 4.5px;
+      transform: rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-bars span:last-child {
+      top: 4.5px;
+      transform: rotate(-45deg);
+    }
+
+    /* Fullscreen Menu Overlay */
+    .fullscreen-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background:
+        radial-gradient(circle at 82% 85%, rgba(139, 53, 255, 0.24), transparent 55%),
+        radial-gradient(circle at 18% 15%, rgba(182, 92, 255, 0.1), transparent 45%),
+        #080713;
+      display: flex;
+      align-items: center;
+      padding-top: var(--header-h);
+      padding-bottom: 2.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      clip-path: inset(0 0 100% 0);
+      transition:
+        clip-path 0.75s var(--ease-curtain),
+        opacity 0.5s ease,
+        visibility 0.75s;
+    }
+
+    .fullscreen-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      clip-path: inset(0 0 0% 0);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: end;
+    }
+
+    @media (min-width: 56rem) {
+      .menu-grid {
+        grid-template-columns: 1.45fr 0.75fr;
+      }
+    }
+
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.45rem, 1.3vw, 0.9rem);
+    }
+
+    .menu-item-wrap {
+      overflow: hidden;
+    }
+
+    .menu-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      font-size: clamp(1.9rem, 4.4vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      transform: translateY(110%);
+      opacity: 0;
+      transition:
+        transform 0.75s var(--ease-expo),
+        opacity 0.5s ease,
+        color 0.3s ease;
+    }
+
+    .fullscreen-menu.is-open .menu-link {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(1) .menu-link { transition-delay: 0.12s; }
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(2) .menu-link { transition-delay: 0.17s; }
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(3) .menu-link { transition-delay: 0.22s; }
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(4) .menu-link { transition-delay: 0.27s; }
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(5) .menu-link { transition-delay: 0.32s; }
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(6) .menu-link { transition-delay: 0.37s; }
+
+    .menu-link:hover {
+      color: var(--text-primary);
+      transform: translateX(0.75rem);
+    }
+
+    .menu-index {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent-neon);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.3s ease;
+    }
+
+    .menu-aside {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      opacity: 0;
+      transform: translateY(1.25rem);
+      transition: opacity 0.6s ease 0.32s, transform 0.7s var(--ease-expo) 0.32s;
+    }
+
+    .fullscreen-menu.is-open .menu-aside {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-aside-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lavender);
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      padding-top: calc(var(--header-h) + clamp(2.5rem, 6vh, 4.5rem));
+      padding-bottom: clamp(4rem, 7vh, 5.5rem);
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-dark);
+      overflow: hidden;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: -12% 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-aura-1 {
+      position: absolute;
+      width: min(56rem, 95vw);
+      height: min(56rem, 95vw);
+      right: -12%;
+      top: 5%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 53, 255, 0.24) 0%, rgba(182, 92, 255, 0.08) 40%, transparent 70%);
+      filter: blur(40px);
+    }
+
+    .hero-aura-2 {
+      position: absolute;
+      width: min(40rem, 80vw);
+      height: min(40rem, 80vw);
+      left: -15%;
+      bottom: -10%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 53, 255, 0.12) 0%, transparent 65%);
+      filter: blur(50px);
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(205, 181, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(205, 181, 255, 0.035) 1px, transparent 1px);
+      background-size: 5rem 5rem;
+      mask-image: radial-gradient(ellipse 80% 70% at 62% 45%, #000 15%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 62% 45%, #000 15%, transparent 80%);
+    }
+
+    .hero-layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(3rem, 6vw, 5rem);
+      align-items: center;
+    }
+
+    @media (min-width: 60rem) {
+      .hero-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(1.35rem, 2.5vw, 2rem);
+    }
+
+    .hero-eyebrow {
+      opacity: 0;
+      transform: translateY(1rem);
+      transition: opacity 0.7s ease 0.25s, transform 0.8s var(--ease-expo) 0.25s;
+    }
+
+    .is-loaded .hero-eyebrow {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-sub {
+      max-width: 34rem;
+      opacity: 0;
+      transform: translateY(1.25rem);
+      transition: opacity 0.8s ease 0.45s, transform 0.9s var(--ease-expo) 0.45s;
+    }
+
+    .is-loaded .hero-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.4rem;
+      opacity: 0;
+      transform: translateY(1.25rem);
+      transition: opacity 0.8s ease 0.58s, transform 0.9s var(--ease-expo) 0.58s;
+    }
+
+    .is-loaded .hero-ctas {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero 3D Phone Presentation */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1400px;
+      padding-block: 1.5rem;
+      opacity: 0;
+      transform: translateY(2.5rem) scale(0.96);
+      transition: opacity 1s var(--ease-expo) 0.45s, transform 1.15s var(--ease-expo) 0.45s;
+    }
+
+    .is-loaded .hero-stage {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .hero-phone-glow {
+      position: absolute;
+      width: 24rem;
+      height: 24rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 53, 255, 0.42) 0%, rgba(182, 92, 255, 0.14) 45%, transparent 72%);
+      filter: blur(36px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-phone-wrap {
+      position: relative;
+      z-index: 2;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Floating glass UI pills around Hero phone */
+    .float-chip {
+      position: absolute;
+      z-index: 4;
+      display: none;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.7rem 1rem;
+      border-radius: 1rem;
+      background: rgba(16, 12, 32, 0.82);
+      border: 1px solid rgba(205, 181, 255, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    @media (min-width: 36rem) {
+      .float-chip {
+        display: flex;
+      }
+    }
+
+    .float-chip--reminder {
+      top: 12%;
+      left: -12%;
+    }
+
+    .float-chip--payment {
+      bottom: 22%;
+      right: -14%;
+    }
+
+    .float-chip--day {
+      bottom: 6%;
+      left: -8%;
+    }
+
+    .chip-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--accent-neon);
+      box-shadow: 0 0 12px var(--accent-neon);
+      flex-shrink: 0;
+    }
+
+    .chip-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      display: block;
+    }
+
+    .chip-value {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* Scroll Indicator */
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.5rem;
+      left: var(--gutter);
+      display: none;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.8s ease 0.85s;
+    }
+
+    @media (min-width: 48rem) {
+      .scroll-cue {
+        display: flex;
+      }
+    }
+
+    .is-loaded .scroll-cue {
+      opacity: 1;
+    }
+
+    .scroll-cue-line {
+      width: 2.75rem;
+      height: 1px;
+      background: rgba(205, 181, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-cue-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--accent-neon);
+      transform: translateX(-100%);
+      animation: scrollPulse 2.4s var(--ease-expo) infinite;
+    }
+
+    @keyframes scrollPulse {
+      0% { transform: translateX(-100%); }
+      55% { transform: translateX(0%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* ==========================================================================
+       7. REALISTIC SMARTPHONE FRAME & EDITORIAL PHOTO FRAMES
+       ========================================================================== */
+    .phone-frame {
+      position: relative;
+      width: clamp(16.25rem, 22vw, 19.5rem);
+      aspect-ratio: 495 / 1024;
+      border-radius: 2.35rem;
+      padding: 0.78rem 0.55rem 0.65rem;
+      background: linear-gradient(155deg, #2d234a 0%, #141024 45%, #23193d 100%);
+      box-shadow:
+        0 38px 80px -22px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(205, 181, 255, 0.2),
+        inset 0 1px 2px rgba(255, 255, 255, 0.18);
+    }
+
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      top: 0.34rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3rem;
+      height: 0.2rem;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .phone-frame--tilt {
+      transform: rotateY(-10deg) rotateX(4deg);
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 1.85rem;
+      overflow: hidden;
+      background: #13111c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen--photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .phone-glare {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, transparent 36%, transparent 100%);
+      pointer-events: none;
+      z-index: 7;
+    }
+
+    .mockup-caption-pill {
+      margin-top: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(205, 181, 255, 0.06);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lavender);
+    }
+
+    /* Authentic Editorial Photography Frame */
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 1.35rem;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(139, 53, 255, 0.2), transparent 65%),
+        #120e22;
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.8);
+    }
+
+    .photo-frame--feature {
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s var(--ease-expo), filter 0.6s ease;
+      filter: brightness(0.84) contrast(1.06) saturate(0.92);
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.04);
+      filter: brightness(0.9) contrast(1.06) saturate(0.96);
+    }
+
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 7, 19, 0.08) 0%, rgba(16, 12, 32, 0.62) 100%),
+        radial-gradient(circle at 80% 15%, rgba(139, 53, 255, 0.18), transparent 55%);
+      pointer-events: none;
+    }
+
+    .photo-badge {
+      position: absolute;
+      left: 1.15rem;
+      bottom: 1.15rem;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(8, 7, 19, 0.78);
+      border: 1px solid rgba(205, 181, 255, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lavender);
+    }
+
+    /* Feature Device Showcase Stage (Screenshots 1 & 2) */
+    .feature-device-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(2rem, 4vw, 3rem);
+      border-radius: 1.5rem;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(139, 53, 255, 0.22), transparent 64%),
+        rgba(20, 16, 38, 0.55);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: border-color 0.45s ease;
+    }
+
+    .feature-device-stage:hover {
+      border-color: var(--border-glow);
+    }
+
+    .feature-device-stage .phone-frame {
+      width: min(15.75rem, 72vw);
+      transition: transform 0.6s var(--ease-expo);
+    }
+
+    .feature-device-stage:hover .phone-frame {
+      transform: translateY(-0.35rem);
+    }
+
+    /* ==========================================================================
+       8. EDITORIAL INTRODUCTION SECTION
+       ========================================================================== */
+    .editorial-section {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .ghost-bg-word {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(6.5rem, 21vw, 22rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: rgba(205, 181, 255, 0.032);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .editorial-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: end;
+    }
+
+    @media (min-width: 56rem) {
+      .editorial-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .editorial-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      padding-bottom: 0.5rem;
+    }
+
+    /* ==========================================================================
+       9. FEATURES SECTION (NUMBERED EDITORIAL FLOW)
+       ========================================================================== */
+    .features-header {
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .feature-band {
+      padding-block: clamp(3.5rem, 7vw, 6.25rem);
+      border-bottom: 1px solid var(--border-hairline);
+      position: relative;
+    }
+
+    .feature-band--tinted {
+      background:
+        radial-gradient(ellipse 65% 80% at 80% 50%, rgba(139, 53, 255, 0.12), transparent 70%),
+        rgba(16, 12, 32, 0.65);
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 5.5rem);
+      align-items: center;
+    }
+
+    @media (min-width: 56rem) {
+      .feature-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .feature-row--reverse .feature-copy {
+        order: 2;
+      }
+
+      .feature-row--reverse .feature-visual {
+        order: 1;
+      }
+    }
+
+    .feature-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      max-width: 34rem;
+    }
+
+    .feature-num {
+      font-size: clamp(0.85rem, 1.1vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent-neon);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feature-title {
+      font-size: clamp(1.85rem, 3.3vw, 3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .feature-visual {
+      position: relative;
+      will-change: transform;
+    }
+
+    .comp-pill {
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: rgba(205, 181, 255, 0.08);
+      color: var(--lavender);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       10. SHOWCASE CAROUSEL & FULLSCREEN LIGHTBOX
+       ========================================================================== */
+    .showcase-head {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    @media (min-width: 56rem) {
+      .showcase-head {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .carousel-btn {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: rgba(205, 181, 255, 0.04);
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s var(--ease-expo);
+    }
+
+    .carousel-btn:hover {
+      border-color: var(--accent-neon);
+      background: rgba(139, 53, 255, 0.18);
+      transform: scale(1.05);
+    }
+
+    .carousel-status {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--lavender);
+      font-variant-numeric: tabular-nums;
+      min-width: 4.5rem;
+      text-align: center;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: clamp(1.25rem, 2.5vw, 2.25rem);
+      transition: transform 0.75s var(--ease-expo);
+      will-change: transform;
+    }
+
+    .showcase-slide {
+      flex: 0 0 88%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+      border-radius: 1.75rem;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(139, 53, 255, 0.15), transparent 62%),
+        rgba(8, 7, 19, 0.6);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.4s ease, transform 0.5s var(--ease-expo);
+      cursor: pointer;
+    }
+
+    @media (min-width: 44rem) {
+      .showcase-slide {
+        flex: 0 0 56%;
+      }
+    }
+
+    @media (min-width: 68rem) {
+      .showcase-slide {
+        flex: 0 0 46%;
+      }
+    }
+
+    .showcase-slide:hover {
+      border-color: var(--border-glow);
+    }
+
+    .showcase-slide .phone-frame {
+      width: min(16.25rem, 100%);
+      transition: transform 0.6s var(--ease-expo);
+    }
+
+    .showcase-slide:hover .phone-frame {
+      transform: translateY(-0.45rem) rotateY(-4deg);
+    }
+
+    .showcase-meta {
+      width: 100%;
+      margin-top: 1.5rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .showcase-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .showcase-kind {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lavender);
+    }
+
+    .carousel-progress-bar {
+      margin-top: 2rem;
+      width: 100%;
+      height: 1px;
+      background: var(--border-hairline);
+      position: relative;
+      overflow: hidden;
+    }
+
+      .carousel-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-neon));
+      width: 100%;
+      transform: scaleX(0.333);
+      transition: transform 0.6s var(--ease-expo);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(6, 5, 14, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: grid;
+      place-items: center;
+      padding: var(--gutter);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s ease, visibility 0.4s;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 54rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      transform: scale(0.95);
+      transition: transform 0.5s var(--ease-expo);
+    }
+
+    .lightbox.is-open .lightbox-dialog {
+      transform: scale(1);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.5rem;
+      right: var(--gutter);
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: rgba(16, 12, 32, 0.85);
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--accent-neon);
+      background: rgba(139, 53, 255, 0.25);
+    }
+
+    .lightbox-stage .phone-frame {
+      width: min(19.5rem, 78vw);
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      max-width: 28rem;
+    }
+
+    .lightbox-caption h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    /* ==========================================================================
+       11. GIANT TYPOGRAPHY TRANSITION SECTION
+       ========================================================================== */
+    .transition-section {
+      min-height: 82vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(139, 53, 255, 0.2) 0%, rgba(182, 92, 255, 0.06) 40%, transparent 72%),
+        var(--bg-dark);
+    }
+
+    .transition-ghost {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: clamp(5rem, 16vw, 15rem);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: rgba(205, 181, 255, 0.04);
+      pointer-events: none;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    .transition-fg {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      will-change: transform, opacity;
+    }
+
+    .transition-fg h2 {
+      font-size: clamp(2.8rem, 7.2vw, 6.75rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       12. HIGHLIGHTS / PRODUCT FACTS SECTION
+       ========================================================================== */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--border-hairline);
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 40rem) {
+      .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 68rem) {
+      .highlights-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .highlight-cell {
+      padding: clamp(2rem, 4vw, 3rem);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      transition: background-color 0.4s ease;
+    }
+
+    .highlight-cell:hover {
+      background: rgba(139, 53, 255, 0.08);
+    }
+
+    .highlight-idx {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--accent-neon);
+      font-weight: 600;
+    }
+
+    .highlight-title {
+      font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    /* ==========================================================================
+       13. CLOSING EDITORIAL MESSAGE SECTION
+       ========================================================================== */
+    .closing-box {
+      max-width: 58rem;
+      margin-inline: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .closing-divider {
+      width: 1px;
+      height: 4rem;
+      background: linear-gradient(to bottom, var(--accent-neon), transparent);
+    }
+
+    /* ==========================================================================
+       14. FINAL DOWNLOAD SECTION
+       ========================================================================== */
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(3rem, 6vw, 5.5rem);
+      align-items: center;
+    }
+
+    @media (min-width: 60rem) {
+      .download-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .download-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .download-action-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.85rem;
+      margin-top: 0.4rem;
+    }
+
+    .download-meta {
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lavender);
+    }
+
+    .apk-config-notice {
+      padding: 0.85rem 1.1rem;
+      border-radius: 0.85rem;
+      background: rgba(139, 53, 255, 0.12);
+      border: 1px solid rgba(182, 92, 255, 0.3);
+      font-size: 0.85rem;
+      color: var(--lavender);
+      max-width: 34rem;
+    }
+
+    .apk-config-notice code {
+      color: #fff;
+      background: rgba(8, 7, 19, 0.7);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    .install-guide {
+      padding: clamp(1.75rem, 3.5vw, 2.5rem);
+      border-radius: 1.5rem;
+      background: rgba(8, 7, 19, 0.65);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .install-guide-title {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 1.35rem;
+    }
+
+    .install-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      counter-reset: android-step;
+    }
+
+    .install-steps li {
+      counter-increment: android-step;
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(205, 181, 255, 0.07);
+    }
+
+    .install-steps li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .install-steps li::before {
+      content: "0" counter(android-step);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-neon);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       15. FOOTER
+       ========================================================================== */
+    .site-footer {
+      position: relative;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 100%, rgba(139, 53, 255, 0.14), transparent 70%),
+        var(--bg-dark);
+      padding-block: clamp(3.5rem, 7vw, 5.5rem) 2.5rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      justify-content: space-between;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 52rem) {
+      .footer-top {
+        flex-direction: row;
+        align-items: flex-end;
+      }
+    }
+
+    .footer-brand p {
+      margin-top: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.25rem;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       16. REDUCED MOTION & FALLBACKS
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      .intro-loader {
+        display: none !important;
+      }
+
+      .word-inner,
+      [data-reveal],
+      .hero-eyebrow,
+      .hero-sub,
+      .hero-ctas,
+      .hero-stage,
+      .scroll-cue {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .photo-frame img,
+      .scroll-cue-line::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .carousel-track,
+      .fullscreen-menu,
+      .lightbox {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle film grain texture -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       CINEMATIC INTRO LOADER
+       ======================================================================== -->
+  <div class="intro-loader" id="intro-loader" role="status" aria-label="Loading Sharvi">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <img src="assets/sharvi-logo.jpg" alt="Sharvi logo" width="68" height="68">
+      </div>
+      <div class="loader-wordmark"><span>SHARVI</span></div>
+      <div class="loader-track-wrap">
+        <div class="loader-track">
+          <div class="loader-fill" id="loader-fill"></div>
+        </div>
+        <div class="loader-meta">
+          <span>Personal Life Management</span>
+          <span id="loader-percent">000%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FIXED HEADER NAVIGATION
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link" data-scroll-to="#hero" aria-label="Sharvi Home">
+        <span class="brand-mark" id="brand-mark">
+          <img src="assets/sharvi-logo.jpg" alt="Sharvi logo" width="30" height="30">
+        </span>
+        <span>SHARVI</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#philosophy" class="nav-link" data-scroll-to="#philosophy">Overview</a>
+        <a href="#features" class="nav-link" data-scroll-to="#features">Features</a>
+        <a href="#experience" class="nav-link" data-scroll-to="#experience">Experience</a>
+        <a href="#highlights" class="nav-link" data-scroll-to="#highlights">Highlights</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#download" class="btn btn-primary header-download" data-scroll-to="#download" data-magnetic>
+          Download
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="fullscreen-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span>Menu</span>
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       FULLSCREEN MENU OVERLAY
+       ======================================================================== -->
+  <div class="fullscreen-menu" id="fullscreen-menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="container menu-grid">
+      <nav aria-label="Fullscreen navigation">
+        <ul class="menu-list">
+          <li class="menu-item-wrap">
+            <a href="#hero" class="menu-link" data-menu-link data-scroll-to="#hero">
+              <span class="menu-index">01</span> Overview
+            </a>
+          </li>
+          <li class="menu-item-wrap">
+            <a href="#philosophy" class="menu-link" data-menu-link data-scroll-to="#philosophy">
+              <span class="menu-index">02</span> Philosophy
+            </a>
+          </li>
+          <li class="menu-item-wrap">
+            <a href="#features" class="menu-link" data-menu-link data-scroll-to="#features">
+              <span class="menu-index">03</span> Capabilities
+            </a>
+          </li>
+          <li class="menu-item-wrap">
+            <a href="#experience" class="menu-link" data-menu-link data-scroll-to="#experience">
+              <span class="menu-index">04</span> Experience
+            </a>
+          </li>
+          <li class="menu-item-wrap">
+            <a href="#highlights" class="menu-link" data-menu-link data-scroll-to="#highlights">
+              <span class="menu-index">05</span> Highlights
+            </a>
+          </li>
+          <li class="menu-item-wrap">
+            <a href="#download" class="menu-link" data-menu-link data-scroll-to="#download">
+              <span class="menu-index">06</span> Download APK
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="menu-aside">
+        <div>
+          <p class="menu-aside-label">Sharvi for Android</p>
+          <p class="body-sm" style="margin-top: 0.45rem;">
+            One calm, intelligent space for your reminders, EMIs, bills, recharges, important days, and voice notes.
+          </p>
+        </div>
+        <a href="#download" class="btn btn-primary" data-menu-link data-scroll-to="#download" style="align-self: flex-start;">
+          Get Sharvi 2.0
+        </a>
+        <p class="menu-aside-label" style="color: var(--text-muted);">Press ESC to close</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main id="main-content">
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero-backdrop" data-parallax="-0.14" aria-hidden="true">
+        <div class="hero-aura-1"></div>
+        <div class="hero-aura-2"></div>
+        <div class="hero-grid-bg"></div>
+      </div>
+
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <span class="eyebrow hero-eyebrow">Sharvi 2.0 · Personal Life Management</span>
+
+          <h1 class="display-xl hero-word-animate" data-split-words>
+            YOUR LIFE.<br>
+            ORGANIZED.
+          </h1>
+
+          <p class="body-lg hero-sub">
+            Meet Sharvi — one intelligent space for your reminders, payments, important dates, and everyday life.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#download" class="btn btn-primary" data-scroll-to="#download" data-magnetic>
+              <span>Download Sharvi</span>
+              <svg class="btn-icon btn-icon--down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+              </svg>
+            </a>
+            <a href="#features" class="btn btn-secondary" data-scroll-to="#features" data-magnetic>
+              <span>Explore the App</span>
+              <svg class="btn-icon btn-icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-phone-glow" data-parallax="0.1" aria-hidden="true"></div>
+
+          <!-- Floating context chips -->
+          <div class="float-chip float-chip--reminder" data-parallax="-0.09" aria-hidden="true">
+            <span class="chip-dot"></span>
+            <div>
+              <span class="chip-label">Today's Tasks</span>
+              <span class="chip-value">2 Pending · Scheduled</span>
+            </div>
+          </div>
+
+          <div class="float-chip float-chip--payment" data-parallax="0.11" aria-hidden="true">
+            <span class="chip-dot"></span>
+            <div>
+              <span class="chip-label">Due This Month</span>
+              <span class="chip-value">2 Upcoming Payments</span>
+            </div>
+          </div>
+
+          <div class="float-chip float-chip--day" data-parallax="-0.06" aria-hidden="true">
+            <span class="chip-dot"></span>
+            <div>
+              <span class="chip-label">Sharvi Assistant</span>
+              <span class="chip-value">Voice-to-Action Ready</span>
+            </div>
+          </div>
+
+          <div class="hero-phone-wrap" data-parallax="0.06">
+            <div data-tilt>
+              <div
+                class="phone-frame phone-frame--tilt"
+                data-lightbox-trigger
+                data-lightbox-title="Sharvi Home Dashboard"
+                data-lightbox-subtitle="Actual Android Application Screenshot"
+                tabindex="0"
+                role="button"
+                aria-label="Enlarge Sharvi Home Dashboard screenshot"
+                style="cursor: pointer;"
+              >
+                <div class="phone-glare" aria-hidden="true"></div>
+                <div class="phone-screen phone-screen--photo">
+                  <img
+                    src="assets/sharvi-home-dashboard.jpg"
+                    alt="Sharvi Android Home Dashboard showing upcoming payments, customizable widgets, and today's tasks"
+                    width="492"
+                    height="1024"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+            </div>
+            <div style="text-align: center;">
+              <span class="mockup-caption-pill">Sharvi Home Dashboard · Android</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-cue-line"></span>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- 2. EDITORIAL INTRODUCTION SECTION (PURPLE-TINTED) -->
+    <section class="section-purple editorial-section" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="ghost-bg-word" data-parallax="0.16" aria-hidden="true">CLARITY</div>
+
+      <div class="container editorial-grid">
+        <div>
+          <span class="eyebrow" data-reveal>Why Sharvi</span>
+          <h2 class="display-lg" id="philosophy-title" data-split-words data-reveal style="margin-top: 1.25rem;">
+            LESS CHAOS.<br>
+            MORE CLARITY.
+          </h2>
+        </div>
+
+        <div class="editorial-right">
+          <p class="body-lg" data-reveal>
+            Life comes with deadlines, payments, plans, and little things that are easy to forget. Sharvi brings them together, so you can focus on what matters.
+          </p>
+
+          <figure class="photo-frame" data-reveal="scale">
+            <img
+              src="https://images.unsplash.com/photo-1668713239048-0746aac1fec1?auto=format&fit=crop&w=1100&q=80"
+              alt="Minimalist dark workspace with an open notebook, pen, laptop, coffee, and wireless earbuds"
+              loading="lazy"
+              decoding="async"
+              onerror="this.style.display='none'"
+            >
+            <figcaption class="photo-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+              <span>Focused Daily Flow</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURES SECTION — WHAT SHARVI DOES -->
+    <section class="section-dark" id="features" style="padding-bottom: 0;" aria-labelledby="features-heading">
+      <div class="container features-header">
+        <span class="eyebrow" data-reveal>Core Capabilities</span>
+        <h2 class="display-lg" id="features-heading" data-split-words data-reveal>
+          EVERYTHING IN ITS PLACE.
+        </h2>
+      </div>
+
+      <!-- Feature 01 -->
+      <div class="feature-band">
+        <div class="container feature-row">
+          <div class="feature-copy" data-reveal="left">
+            <span class="feature-num">01 — SMART REMINDERS</span>
+            <h3 class="feature-title">Smart Reminders</h3>
+            <p class="body-lg">Stay ahead of tasks, deadlines, and everyday responsibilities.</p>
+          </div>
+          <div class="feature-visual" data-reveal="right" data-tilt>
+            <figure class="photo-frame photo-frame--feature">
+              <img
+                src="https://images.unsplash.com/photo-1743385779312-73ea241025d8?auto=format&fit=crop&w=1000&q=80"
+                alt="Open daily planner notebook with pens arranged on a dark desk"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'"
+              >
+              <figcaption class="photo-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+                <span>Tasks &amp; Deadlines</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 02 (Purple-tinted feature band) -->
+      <div class="feature-band feature-band--tinted">
+        <div class="container feature-row feature-row--reverse">
+          <div class="feature-copy" data-reveal="right">
+            <span class="feature-num">02 — PAYMENTS &amp; DUE DATES</span>
+            <h3 class="feature-title">Payments &amp; Due Dates</h3>
+            <p class="body-lg">Keep track of EMIs, bills, recharges, and subscriptions in one place.</p>
+          </div>
+          <div class="feature-visual" data-reveal="left" data-tilt>
+            <figure class="photo-frame photo-frame--feature">
+              <img
+                src="https://images.unsplash.com/photo-1556740720-776b84291f8e?auto=format&fit=crop&w=1000&q=80"
+                alt="Person making a contactless payment using a card and payment terminal"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'"
+              >
+              <figcaption class="photo-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
+                </svg>
+                <span>EMIs, Bills &amp; Renewals</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 03 (Actual Sharvi AI Assistant Screenshot) -->
+      <div class="feature-band">
+        <div class="container feature-row">
+          <div class="feature-copy" data-reveal="left">
+            <span class="feature-num">03 — SHARVI AI ASSISTANT</span>
+            <h3 class="feature-title">Sharvi AI Assistant</h3>
+            <p class="body-lg">Interact with your personal assistant to organize everyday activities.</p>
+          </div>
+          <div
+            class="feature-visual feature-device-stage"
+            data-reveal="right"
+            data-tilt
+            data-lightbox-trigger
+            data-lightbox-title="Sharvi AI Assistant"
+            data-lightbox-subtitle="Actual Android Application Screenshot"
+            tabindex="0"
+            role="button"
+            aria-label="Enlarge Sharvi AI Assistant screenshot"
+          >
+            <div class="phone-frame">
+              <div class="phone-glare" aria-hidden="true"></div>
+              <div class="phone-screen phone-screen--photo">
+                <img
+                  src="assets/sharvi-ai-assistant.jpg"
+                  alt="Sharvi AI Assistant screen showing Ask Sharvi anything prompts for reminders, today's plan, payments this week, and quick notes"
+                  width="498"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+            <span class="mockup-caption-pill">Sharvi AI Assistant · Click to enlarge</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 04 (Purple-tinted feature band — Actual Voice-to-Action Screenshot) -->
+      <div class="feature-band feature-band--tinted">
+        <div class="container feature-row feature-row--reverse">
+          <div class="feature-copy" data-reveal="right">
+            <span class="feature-num">04 — VOICE COMMANDS</span>
+            <h3 class="feature-title">Voice Commands</h3>
+            <p class="body-lg">Add reminders and notes using natural voice interactions.</p>
+          </div>
+          <div
+            class="feature-visual feature-device-stage"
+            data-reveal="left"
+            data-tilt
+            data-lightbox-trigger
+            data-lightbox-title="Sharvi Voice-to-Action"
+            data-lightbox-subtitle="Actual Android Application Screenshot"
+            tabindex="0"
+            role="button"
+            aria-label="Enlarge Sharvi Voice-to-Action screenshot"
+          >
+            <div class="phone-frame">
+              <div class="phone-glare" aria-hidden="true"></div>
+              <div class="phone-screen phone-screen--photo">
+                <img
+                  src="assets/sharvi-voice-to-action.jpg"
+                  alt="Sharvi Voice-to-Action screen with microphone prompt and natural language command suggestions"
+                  width="495"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+            <span class="mockup-caption-pill">Voice-to-Action · Click to enlarge</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 05 -->
+      <div class="feature-band">
+        <div class="container feature-row">
+          <div class="feature-copy" data-reveal="left">
+            <span class="feature-num">05 — IMPORTANT DAYS</span>
+            <h3 class="feature-title">Important Days</h3>
+            <p class="body-lg">Keep birthdays, events, and meaningful dates within reach.</p>
+          </div>
+          <div class="feature-visual" data-reveal="right" data-tilt>
+            <figure class="photo-frame photo-frame--feature">
+              <img
+                src="https://images.unsplash.com/photo-1574672219063-f88fc01f2846?auto=format&fit=crop&w=1000&q=80"
+                alt="Warm candlelit celebration table with friends and family gathered in the background"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'"
+              >
+              <figcaption class="photo-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+                <span>Birthdays &amp; Milestones</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 06 (Purple-tinted feature band) -->
+      <div class="feature-band feature-band--tinted" style="border-bottom: none;">
+        <div class="container feature-row feature-row--reverse">
+          <div class="feature-copy" data-reveal="right">
+            <span class="feature-num">06 — NOTIFICATIONS</span>
+            <h3 class="feature-title">Notifications</h3>
+            <p class="body-lg">Get timely alerts so important things don't slip through.</p>
+          </div>
+          <div class="feature-visual" data-reveal="left" data-tilt>
+            <figure class="photo-frame photo-frame--feature">
+              <img
+                src="https://images.unsplash.com/photo-1501850305723-0bf18f354fea?auto=format&fit=crop&w=1000&q=80"
+                alt="Person holding and checking a smartphone at a clean desk"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'"
+              >
+              <figcaption class="photo-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span>Timely Alerts</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LARGE VISUAL SHOWCASE — THE SHARVI EXPERIENCE -->
+    <section class="section-purple" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="showcase-head">
+          <div>
+            <span class="eyebrow" data-reveal>The Sharvi Experience</span>
+            <h2 class="display-lg" id="experience-heading" data-split-words data-reveal style="margin-top: 1rem;">
+              YOUR DAY.<br>
+              AT A GLANCE.
+            </h2>
+          </div>
+
+          <div class="carousel-controls" aria-label="Showcase carousel controls">
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous screen">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <span class="carousel-status" id="carousel-status">01 / 03</span>
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next screen">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+            <button type="button" class="carousel-btn" id="carousel-autoplay" aria-pressed="true" aria-label="Pause automatic showcase rotation" title="Pause rotation">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"/>
+                <rect x="14" y="4" width="4" height="16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport" id="carousel-viewport" role="region" aria-roledescription="carousel" aria-label="Sharvi app screens" tabindex="0">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Slide 1: Home Dashboard -->
+            <article class="showcase-slide" data-slide-index="0" data-lightbox-trigger tabindex="0" role="button" aria-label="Enlarge Sharvi Home Dashboard screenshot">
+              <div class="phone-frame">
+                <div class="phone-glare" aria-hidden="true"></div>
+                <div class="phone-screen phone-screen--photo">
+                  <img
+                    src="assets/sharvi-home-dashboard.jpg"
+                    alt="Sharvi Android Home Dashboard displaying monthly payment totals, widgets, and today's tasks"
+                    width="492"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <div>
+                  <h3 class="showcase-title">Home Dashboard</h3>
+                  <span class="showcase-kind">Android App Screenshot</span>
+                </div>
+                <span class="comp-pill">Click to enlarge</span>
+              </div>
+            </article>
+
+            <!-- Slide 2: Sharvi AI Assistant -->
+            <article class="showcase-slide" data-slide-index="1" data-lightbox-trigger tabindex="0" role="button" aria-label="Enlarge Sharvi AI Assistant screenshot">
+              <div class="phone-frame">
+                <div class="phone-glare" aria-hidden="true"></div>
+                <div class="phone-screen phone-screen--photo">
+                  <img
+                    src="assets/sharvi-ai-assistant.jpg"
+                    alt="Sharvi AI Assistant screen with quick actions for reminders, daily plans, weekly payments, and notes"
+                    width="498"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <div>
+                  <h3 class="showcase-title">Sharvi AI Assistant</h3>
+                  <span class="showcase-kind">Android App Screenshot</span>
+                </div>
+                <span class="comp-pill">Click to enlarge</span>
+              </div>
+            </article>
+
+            <!-- Slide 3: Voice-to-Action -->
+            <article class="showcase-slide" data-slide-index="2" data-lightbox-trigger tabindex="0" role="button" aria-label="Enlarge Sharvi Voice-to-Action screenshot">
+              <div class="phone-frame">
+                <div class="phone-glare" aria-hidden="true"></div>
+                <div class="phone-screen phone-screen--photo">
+                  <img
+                    src="assets/sharvi-voice-to-action.jpg"
+                    alt="Sharvi Voice-to-Action screen with natural speech capture and command examples"
+                    width="495"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <div>
+                  <h3 class="showcase-title">Voice-to-Action</h3>
+                  <span class="showcase-kind">Android App Screenshot</span>
+                </div>
+                <span class="comp-pill">Click to enlarge</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="carousel-progress-bar" aria-hidden="true">
+          <div class="carousel-progress-fill" id="carousel-progress"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GIANT TYPOGRAPHY & VISUAL TRANSITION -->
+    <section class="section-dark transition-section" id="transition" aria-label="Brand statement">
+      <div class="transition-ghost" data-parallax="-0.15" aria-hidden="true">
+        ONE SPACE<br>A CLEARER DAY
+      </div>
+
+      <div class="container transition-fg" data-reveal="scale">
+        <span class="eyebrow">Built for Everyday Calm</span>
+        <h2>
+          ONE SPACE.<br>
+          A CLEARER DAY.
+        </h2>
+      </div>
+    </section>
+
+    <!-- 6. STATISTICS & PRODUCT HIGHLIGHTS -->
+    <section class="section-purple" id="highlights" aria-labelledby="highlights-heading">
+      <div class="container">
+        <div style="margin-bottom: clamp(2.5rem, 5vw, 4rem);">
+          <span class="eyebrow" data-reveal>Product Highlights</span>
+          <h2 class="display-md" id="highlights-heading" data-reveal style="margin-top: 1rem;">
+            Designed around what matters daily.
+          </h2>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="highlight-cell" data-reveal>
+            <span class="highlight-idx">01</span>
+            <div>
+              <h3 class="highlight-title">Reminders</h3>
+              <p class="body-sm">In one place.</p>
+            </div>
+          </div>
+
+          <div class="highlight-cell" data-reveal style="transition-delay: 0.08s;">
+            <span class="highlight-idx">02</span>
+            <div>
+              <h3 class="highlight-title">Payments</h3>
+              <p class="body-sm">Easy to track.</p>
+            </div>
+          </div>
+
+          <div class="highlight-cell" data-reveal style="transition-delay: 0.16s;">
+            <span class="highlight-idx">03</span>
+            <div>
+              <h3 class="highlight-title">Important days</h3>
+              <p class="body-sm">Always in view.</p>
+            </div>
+          </div>
+
+          <div class="highlight-cell" data-reveal style="transition-delay: 0.24s;">
+            <span class="highlight-idx">04</span>
+            <div>
+              <h3 class="highlight-title">Assistant</h3>
+              <p class="body-sm">Ready to help.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CLOSING EDITORIAL MESSAGE SECTION (NO FAKE TESTIMONIALS) -->
+    <section class="section-dark" id="closing" aria-labelledby="closing-heading">
+      <div class="container closing-box">
+        <div class="closing-divider" data-reveal aria-hidden="true"></div>
+        <span class="eyebrow" data-reveal>Everyday Clarity</span>
+        <h2 class="display-lg" id="closing-heading" data-split-words data-reveal>
+          MAKE ROOM FOR WHAT MATTERS.
+        </h2>
+        <p class="body-lg" style="max-width: 40rem;" data-reveal>
+          From everyday reminders to important payments, Sharvi helps bring the moving parts of life into one organized space.
+        </p>
+        <!-- Optional future container for verified user testimonials when supplied -->
+      </div>
+    </section>
+
+    <!-- 8. FINAL DOWNLOAD SECTION -->
+    <section class="section-purple" id="download" aria-labelledby="download-heading">
+      <div class="container download-grid">
+        <div class="download-box">
+          <span class="eyebrow" data-reveal>Get the Android App</span>
+          <h2 class="display-lg" id="download-heading" data-split-words data-reveal>
+            READY TO ORGANIZE YOUR LIFE?
+          </h2>
+          <p class="body-lg" data-reveal>
+            Bring your reminders, payments, important dates, and everyday plans together with Sharvi.
+          </p>
+
+          <div class="download-action-wrap" data-reveal>
+            <a
+              href="#download"
+              id="apk-download-btn"
+              class="btn btn-primary"
+              data-magnetic
+              download
+            >
+              <svg class="btn-icon btn-icon--down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download Sharvi 2.0 for Android</span>
+            </a>
+
+            <span class="download-meta">Android application · APK download</span>
+
+            <div class="apk-config-notice" id="apk-config-notice" hidden role="status">
+              <strong>APK link not configured yet.</strong> Set <code>APK_DOWNLOAD_URL</code> at the top of the script in <code>index.html</code> (supports direct APK links or Google Drive direct-download URLs).
+            </div>
+          </div>
+        </div>
+
+        <aside class="install-guide" data-reveal="right" aria-label="Android APK installation guide">
+          <p class="install-guide-title">Quick Android Installation</p>
+          <ol class="install-steps">
+            <li>Download the APK.</li>
+            <li>Open the downloaded file.</li>
+            <li>Allow installation from the relevant source if Android asks.</li>
+            <li>Install Sharvi.</li>
+            <li>Open the application.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="brand-link" data-scroll-to="#hero">
+            <span class="brand-mark">
+              <img src="assets/sharvi-logo.jpg" alt="Sharvi logo" width="30" height="30" loading="lazy">
+            </span>
+            <span>SHARVI</span>
+          </a>
+          <p>Your life, organized.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#philosophy" class="nav-link" data-scroll-to="#philosophy">Overview</a>
+          <a href="#features" class="nav-link" data-scroll-to="#features">Features</a>
+          <a href="#experience" class="nav-link" data-scroll-to="#experience">Experience</a>
+          <a href="#highlights" class="nav-link" data-scroll-to="#highlights">Highlights</a>
+          <a href="#download" class="nav-link" id="footer-download-link" data-scroll-to="#download">Download APK</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="copyright-year">2026</span> Sharvi. All rights reserved.</span>
+        <span>Android Application · APK Distribution</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FULLSCREEN SCREENSHOT LIGHTBOX
+       ======================================================================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close enlarged view">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <div class="lightbox-dialog">
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+      <div class="lightbox-caption">
+        <h3 id="lightbox-title">Sharvi Screen</h3>
+        <p class="body-sm" id="lightbox-subtitle">Android App Screenshot</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: CONFIGURATION, LENIS, SPRINGS, PARALLAX, CAROUSEL & APK
+       ======================================================================== -->
+  <script type="module">
+    /**
+     * ========================================================================
+     * 1. PRIMARY CONFIGURATION — EDIT THESE VALUES
+     * ========================================================================
+     * Replace "YOUR_DIRECT_DOWNLOAD_LINK" with your real APK URL.
+     *
+     * Google Drive Instructions:
+     * - Recommended direct-download format:
+     *   "https://drive.google.com/uc?export=download&id=YOUR_FILE_ID"
+     * - If you paste a Google Drive sharing link like:
+     *   "https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing"
+     *   the helper below automatically converts it to a direct-download URL.
+     */
+    const APK_DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=1u-sDAC9Mp-3vhHi4o4cUgp7YC6OStKyq";
+
+    /**
+     * Real Sharvi App Assets (used in hero, features, and showcase).
+     */
+    const ASSET_CONFIG = {
+      logo: "assets/sharvi-logo.jpg",
+      homeDashboard: "assets/sharvi-home-dashboard.jpg",
+      aiAssistant: "assets/sharvi-ai-assistant.jpg",
+      voiceToAction: "assets/sharvi-voice-to-action.jpg"
+    };
+
+    /**
+     * Helper: Normalizes direct APK links and converts Google Drive sharing URLs
+     * into direct-download URLs so users aren't sent to a Drive preview page.
+     */
+    function resolveApkDownloadUrl(rawUrl) {
+      if (typeof rawUrl !== "string") return { valid: false, url: null };
+      const trimmed = rawUrl.trim();
+      if (!trimmed || trimmed === "YOUR_DIRECT_DOWNLOAD_LINK") {
+        return { valid: false, url: null };
+      }
+
+      // Match Google Drive /file/d/<FILE_ID>/... sharing URL
+      const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch && fileMatch[1]) {
+        return {
+          valid: true,
+          url: `https://drive.google.com/uc?export=download&id=${fileMatch[1]}`
+        };
+      }
+
+      // Match Google Drive ?id=<FILE_ID> open/uc URL
+      const idMatch = trimmed.match(/drive\.google\.com\/(?:open|uc)\?.*[?&]?id=([a-zA-Z0-9_-]+)/);
+      if (idMatch && idMatch[1] && !trimmed.includes("export=download")) {
+        return {
+          valid: true,
+          url: `https://drive.google.com/uc?export=download&id=${idMatch[1]}`
+        };
+      }
+
+      return { valid: true, url: trimmed };
+    }
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+
+    /* ========================================================================
+       2. DYNAMIC ASSETS & APK DOWNLOAD SETUP
+       ======================================================================== */
+    function initAssets() {
+      if (ASSET_CONFIG.logo) {
+        const brandMark = document.getElementById("brand-mark");
+        if (brandMark) {
+          const img = document.createElement("img");
+          img.src = ASSET_CONFIG.logo;
+          img.alt = "Sharvi logo";
+          img.onerror = () => img.remove();
+          brandMark.replaceChildren(img);
+        }
+      }
+    }
+
+    function initApkDownload() {
+      const btn = document.getElementById("apk-download-btn");
+      const notice = document.getElementById("apk-config-notice");
+      const footerLink = document.getElementById("footer-download-link");
+      const resolved = resolveApkDownloadUrl(APK_DOWNLOAD_URL);
+
+      if (!btn) return;
+
+      if (!resolved.valid) {
+        btn.setAttribute("aria-disabled", "true");
+        btn.setAttribute("tabindex", "-1");
+        btn.removeAttribute("download");
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (notice) notice.hidden = false;
+        });
+        if (notice) notice.hidden = false;
+      } else {
+        btn.setAttribute("href", resolved.url);
+        btn.setAttribute("download", "");
+        btn.setAttribute("rel", "noopener noreferrer");
+        btn.removeAttribute("aria-disabled");
+        if (notice) notice.hidden = true;
+
+        if (footerLink) {
+          footerLink.setAttribute("href", resolved.url);
+          footerLink.setAttribute("download", "");
+          footerLink.removeAttribute("data-scroll-to");
+        }
+      }
+    }
+
+    /* ========================================================================
+       3. WORD-BY-WORD CLIP-MASK SPLITTER (ACCESSIBLE)
+       ======================================================================== */
+    function initWordSplitters() {
+      const elements = document.querySelectorAll("[data-split-words]");
+      let globalIndex = 0;
+
+      elements.forEach((el) => {
+        const originalText = el.textContent.replace(/\s+/g, " ").trim();
+        el.setAttribute("aria-label", originalText);
+
+        const nodes = Array.from(el.childNodes);
+        const frag = document.createDocumentFragment();
+        let wordIndex = 0;
+
+        nodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const words = node.textContent.split(/(\s+)/);
+            words.forEach((token) => {
+              if (!token) return;
+              if (/^\s+$/.test(token)) {
+                frag.appendChild(document.createTextNode(" "));
+              } else {
+                const mask = document.createElement("span");
+                mask.className = "word-mask";
+                mask.setAttribute("aria-hidden", "true");
+
+                const inner = document.createElement("span");
+                inner.className = "word-inner";
+                inner.textContent = token;
+                const delay = el.classList.contains("hero-word-animate")
+                  ? 0.08 + wordIndex * 0.075
+                  : wordIndex * 0.06;
+                inner.style.transitionDelay = `${delay}s`;
+
+                mask.appendChild(inner);
+                frag.appendChild(mask);
+                wordIndex++;
+                globalIndex++;
+              }
+            });
+          } else if (node.nodeName === "BR") {
+            frag.appendChild(document.createElement("br"));
+          } else {
+            frag.appendChild(node.cloneNode(true));
+          }
+        });
+
+        el.replaceChildren(frag);
+      });
+    }
+
+    /* ========================================================================
+       4. REUSABLE SPRING ANIMATION HELPER (IDLE-SAFE rAF)
+       ======================================================================== */
+    function createSpring({ stiffness = 0.14, damping = 0.78, precision = 0.001, onUpdate }) {
+      const keys = ["x", "y", "rx", "ry"];
+      const current = { x: 0, y: 0, rx: 0, ry: 0 };
+      const target = { x: 0, y: 0, rx: 0, ry: 0 };
+      const velocity = { x: 0, y: 0, rx: 0, ry: 0 };
+      let rafId = null;
+
+      function step() {
+        let active = false;
+        for (const k of keys) {
+          const force = (target[k] - current[k]) * stiffness;
+          velocity[k] = (velocity[k] + force) * damping;
+          current[k] += velocity[k];
+
+          if (Math.abs(target[k] - current[k]) > precision || Math.abs(velocity[k]) > precision) {
+            active = true;
+          } else {
+            current[k] = target[k];
+            velocity[k] = 0;
+          }
+        }
+
+        onUpdate(current);
+
+        if (active) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          rafId = null;
+        }
+      }
+
+      return {
+        set(next) {
+          Object.assign(target, next);
+          if (!rafId && !prefersReducedMotion) {
+            rafId = requestAnimationFrame(step);
+          } else if (prefersReducedMotion) {
+            Object.assign(current, target);
+            onUpdate(current);
+          }
+        },
+        destroy() {
+          if (rafId) cancelAnimationFrame(rafId);
+        }
+      };
+    }
+
+    function initMicroInteractions() {
+      if (prefersReducedMotion || isCoarsePointer) return;
+
+      // Magnetic CTAs
+      document.querySelectorAll("[data-magnetic]").forEach((el) => {
+        const spring = createSpring({
+          stiffness: 0.16,
+          damping: 0.72,
+          onUpdate: ({ x, y }) => {
+            el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+          }
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          if (el.getAttribute("aria-disabled") === "true") return;
+          const rect = el.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
+          spring.set({ x: dx, y: dy });
+        });
+
+        el.addEventListener("pointerleave", () => {
+          spring.set({ x: 0, y: 0 });
+        });
+      });
+
+      // Subtle 3D tilt on cards & hero phone wrap
+      document.querySelectorAll("[data-tilt]").forEach((el) => {
+        const spring = createSpring({
+          stiffness: 0.1,
+          damping: 0.8,
+          onUpdate: ({ rx, ry }) => {
+            el.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          }
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          const rect = el.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          spring.set({ rx: -ny * 7, ry: nx * 7 });
+        });
+
+        el.addEventListener("pointerleave", () => {
+          spring.set({ rx: 0, ry: 0 });
+        });
+      });
+    }
+
+    /* ========================================================================
+       5. CINEMATIC INTRO LOADER
+       ======================================================================== */
+    function runIntroLoader() {
+      const loader = document.getElementById("intro-loader");
+      const fill = document.getElementById("loader-fill");
+      const pct = document.getElementById("loader-percent");
+
+      if (!loader || prefersReducedMotion) {
+        document.body.classList.add("is-loaded");
+        if (loader) loader.remove();
+        return;
+      }
+
+      const duration = 920;
+      const start = performance.now();
+
+      function easeOutQuart(t) {
+        return 1 - Math.pow(1 - t, 4);
+      }
+
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutQuart(progress);
+
+        if (fill) fill.style.transform = `scaleX(${eased})`;
+        if (pct) pct.textContent = `${String(Math.round(eased * 100)).padStart(3, "0")}%`;
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          loader.classList.add("is-finishing");
+          setTimeout(() => {
+            loader.classList.add("is-exit");
+            document.body.classList.add("is-loaded");
+            setTimeout(() => loader.remove(), 900);
+          }, 220);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    /* ========================================================================
+       6. LENIS SMOOTH SCROLL + PARALLAX + SCROLL REVEALS
+       ======================================================================== */
+    let lenis = null;
+
+    async function initSmoothScroll() {
+      if (!prefersReducedMotion) {
+        try {
+          const { default: Lenis } = await import("lenis");
+          lenis = new Lenis({
+            duration: 1.15,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            touchMultiplier: 1.4
+          });
+
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        } catch (err) {
+          // Graceful fallback to native smooth scrolling if CDN is unavailable
+          lenis = null;
+        }
+      }
+
+      // Unified smooth anchor handler
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-scroll-to]");
+        if (!trigger) return;
+
+        const targetSelector = trigger.getAttribute("data-scroll-to");
+        if (!targetSelector || !targetSelector.startsWith("#")) return;
+
+        const targetEl = document.querySelector(targetSelector);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        closeFullscreenMenu(false);
+
+        if (lenis) {
+          lenis.scrollTo(targetEl, { offset: -20 });
+        } else {
+          targetEl.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }
+      });
+    }
+
+    function initScrollEffects() {
+      const header = document.getElementById("site-header");
+      const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+      const transitionSection = document.getElementById("transition");
+      const transitionFg = transitionSection ? transitionSection.querySelector(".transition-fg") : null;
+      let ticking = false;
+
+      function updateOnScroll() {
+        const scrollY = window.scrollY || window.pageYOffset;
+
+        if (header) {
+          header.classList.toggle("is-scrolled", scrollY > 36);
+        }
+
+        if (!prefersReducedMotion) {
+          const vh = window.innerHeight;
+          parallaxEls.forEach((el) => {
+            const speed = parseFloat(el.getAttribute("data-parallax") || "0");
+            const rect = el.getBoundingClientRect();
+            const centerOffset = rect.top + rect.height / 2 - vh / 2;
+            const shift = centerOffset * speed;
+            el.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
+          });
+
+          if (transitionSection && transitionFg) {
+            const rect = transitionSection.getBoundingClientRect();
+            const progress = Math.min(Math.max((vh - rect.top) / (vh + rect.height), 0), 1);
+            const scale = 0.92 + Math.sin(progress * Math.PI) * 0.1;
+            transitionFg.style.transform = `scale(${scale.toFixed(3)})`;
+          }
+        }
+
+        ticking = false;
+      }
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!ticking) {
+            requestAnimationFrame(updateOnScroll);
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      updateOnScroll();
+
+      // IntersectionObserver Scroll Reveals
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-revealed"));
+      }
+    }
+
+    /* ========================================================================
+       7. FULLSCREEN MENU & SCROLL LOCK
+       ======================================================================== */
+    const menuToggle = document.getElementById("menu-toggle");
+    const fullscreenMenu = document.getElementById("fullscreen-menu");
+    let lastFocusedBeforeMenu = null;
+
+    function lockPageScroll(lock) {
+      document.body.classList.toggle("is-locked", lock);
+      if (lenis) {
+        if (lock) lenis.stop();
+        else lenis.start();
+      }
+    }
+
+    function openFullscreenMenu() {
+      if (!fullscreenMenu || !menuToggle) return;
+      lastFocusedBeforeMenu = document.activeElement;
+      fullscreenMenu.classList.add("is-open");
+      fullscreenMenu.setAttribute("aria-hidden", "false");
+      menuToggle.setAttribute("aria-expanded", "true");
+      lockPageScroll(true);
+
+      const firstLink = fullscreenMenu.querySelector("[data-menu-link]");
+      if (firstLink) setTimeout(() => firstLink.focus(), 120);
+    }
+
+    function closeFullscreenMenu(restoreFocus = true) {
+      if (!fullscreenMenu || !menuToggle || !fullscreenMenu.classList.contains("is-open")) return;
+      fullscreenMenu.classList.remove("is-open");
+      fullscreenMenu.setAttribute("aria-hidden", "true");
+      menuToggle.setAttribute("aria-expanded", "false");
+      lockPageScroll(false);
+
+      if (restoreFocus && lastFocusedBeforeMenu) {
+        lastFocusedBeforeMenu.focus();
+      }
+    }
+
+    if (menuToggle && fullscreenMenu) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = fullscreenMenu.classList.contains("is-open");
+        if (isOpen) closeFullscreenMenu(true);
+        else openFullscreenMenu();
+      });
+    }
+
+    /* ========================================================================
+       8. SHOWCASE CAROUSEL (MANUAL, AUTOPLAY PAUSE ON HOVER, TOUCH SWIPE)
+       ======================================================================== */
+    function initShowcaseCarousel() {
+      const viewport = document.getElementById("carousel-viewport");
+      const track = document.getElementById("carousel-track");
+      const prevBtn = document.getElementById("carousel-prev");
+      const nextBtn = document.getElementById("carousel-next");
+      const autoBtn = document.getElementById("carousel-autoplay");
+      const statusEl = document.getElementById("carousel-status");
+      const progressEl = document.getElementById("carousel-progress");
+
+      if (!track || !viewport) return;
+      const slides = Array.from(track.querySelectorAll(".showcase-slide"));
+      if (!slides.length) return;
+
+      let currentIndex = 0;
+      let isPlaying = !prefersReducedMotion;
+      let isHovered = false;
+      let autoTimer = null;
+
+      function getVisibleCount() {
+        const w = window.innerWidth;
+        if (w >= 704) return 2;
+        return 1;
+      }
+
+      function getMaxIndex() {
+        return Math.max(0, slides.length - getVisibleCount());
+      }
+
+      function renderCarousel() {
+        const maxIdx = getMaxIndex();
+        if (currentIndex > maxIdx) currentIndex = maxIdx;
+        if (currentIndex < 0) currentIndex = 0;
+
+        const slideWidth = slides[0].getBoundingClientRect().width;
+        const styles = window.getComputedStyle(track);
+        const gap = parseFloat(styles.columnGap || styles.gap || "24");
+        const offset = currentIndex * (slideWidth + gap);
+
+        track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+
+        if (statusEl) {
+          statusEl.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+        }
+
+        if (progressEl) {
+          const ratio = (currentIndex + 1) / (maxIdx + 1);
+          progressEl.style.transform = `scaleX(${Math.max(0.333, ratio).toFixed(4)})`;
+        }
+      }
+
+      function nextSlide() {
+        const maxIdx = getMaxIndex();
+        currentIndex = currentIndex >= maxIdx ? 0 : currentIndex + 1;
+        renderCarousel();
+      }
+
+      function prevSlide() {
+        const maxIdx = getMaxIndex();
+        currentIndex = currentIndex <= 0 ? maxIdx : currentIndex - 1;
+        renderCarousel();
+      }
+
+      function updateAutoIcon() {
+        if (!autoBtn) return;
+        autoBtn.setAttribute("aria-pressed", String(isPlaying));
+        autoBtn.setAttribute("aria-label", isPlaying ? "Pause automatic showcase rotation" : "Resume automatic showcase rotation");
+        autoBtn.innerHTML = isPlaying
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+        if (!isPlaying || prefersReducedMotion) return;
+        autoTimer = setInterval(() => {
+          if (!isHovered && !document.getElementById("lightbox")?.classList.contains("is-open")) {
+            nextSlide();
+          }
+        }, 4600);
+      }
+
+      function stopAutoplay() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      prevBtn?.addEventListener("click", () => {
+        isPlaying = false;
+        updateAutoIcon();
+        stopAutoplay();
+        prevSlide();
+      });
+
+      nextBtn?.addEventListener("click", () => {
+        isPlaying = false;
+        updateAutoIcon();
+        stopAutoplay();
+        nextSlide();
+      });
+
+      autoBtn?.addEventListener("click", () => {
+        isPlaying = !isPlaying;
+        updateAutoIcon();
+        if (isPlaying) startAutoplay();
+        else stopAutoplay();
+      });
+
+      viewport.addEventListener("mouseenter", () => { isHovered = true; });
+      viewport.addEventListener("mouseleave", () => { isHovered = false; });
+      viewport.addEventListener("focusin", () => { isHovered = true; });
+      viewport.addEventListener("focusout", () => { isHovered = false; });
+
+      // Keyboard navigation
+      viewport.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          prevSlide();
+        }
+      });
+
+      // Touch swipe support
+      let touchStartX = 0;
+      let touchStartY = 0;
+      viewport.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      viewport.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          isPlaying = false;
+          updateAutoIcon();
+          stopAutoplay();
+          if (dx < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", renderCarousel, { passive: true });
+
+      renderCarousel();
+      updateAutoIcon();
+      startAutoplay();
+    }
+
+    /* ========================================================================
+       9. FULLSCREEN SCREENSHOT LIGHTBOX
+       ======================================================================== */
+    function initLightbox() {
+      const lightbox = document.getElementById("lightbox");
+      const stage = document.getElementById("lightbox-stage");
+      const titleEl = document.getElementById("lightbox-title");
+      const subtitleEl = document.getElementById("lightbox-subtitle");
+      const closeBtn = document.getElementById("lightbox-close");
+      let lastTrigger = null;
+
+      if (!lightbox || !stage) return;
+
+      function openLightbox(trigger) {
+        lastTrigger = trigger;
+        const phone = trigger.classList.contains("phone-frame")
+          ? trigger
+          : trigger.querySelector(".phone-frame");
+        const title =
+          trigger.getAttribute("data-lightbox-title") ||
+          trigger.querySelector(".showcase-title")?.textContent ||
+          "Sharvi Screen";
+        const kind =
+          trigger.getAttribute("data-lightbox-subtitle") ||
+          trigger.querySelector(".showcase-kind")?.textContent ||
+          "Actual Android Application Screenshot";
+
+        if (phone) {
+          const clone = phone.cloneNode(true);
+          clone.classList.remove("phone-frame--tilt");
+          clone.removeAttribute("tabindex");
+          clone.removeAttribute("role");
+          clone.removeAttribute("data-lightbox-trigger");
+          stage.replaceChildren(clone);
+        }
+        if (titleEl) titleEl.textContent = title;
+        if (subtitleEl) subtitleEl.textContent = kind;
+
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        lockPageScroll(true);
+        setTimeout(() => closeBtn?.focus(), 60);
+      }
+
+      function closeLightbox() {
+        if (!lightbox.classList.contains("is-open")) return;
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        lockPageScroll(false);
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      document.querySelectorAll("[data-lightbox-trigger]").forEach((card) => {
+        card.addEventListener("click", () => openLightbox(card));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(card);
+          }
+        });
+      });
+
+      closeBtn?.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Global Escape key handler for overlays
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (lightbox.classList.contains("is-open")) closeLightbox();
+          else if (fullscreenMenu?.classList.contains("is-open")) closeFullscreenMenu(true);
+        }
+      });
+    }
+
+    /* ========================================================================
+       10. BOOTSTRAP
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.getElementById("copyright-year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      initAssets();
+      initApkDownload();
+      initWordSplitters();
+      runIntroLoader();
+      initSmoothScroll();
+      initScrollEffects();
+      initMicroInteractions();
+      initShowcaseCarousel();
+      initLightbox();
+    });
+  </script>
+</body>
+</html>
