@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080713">
-  <meta name="description" content="Meet Sharvi — one intelligent space for your reminders, payments, EMIs, recharges, important dates, and everyday life.">
+  <meta name="description"
+    content="Meet Sharvi — one intelligent space for your reminders, payments, EMIs, recharges, important dates, and everyday life.">
   <link rel="icon" type="image/jpeg" href="assets/sharvi-logo.jpg">
   <title>SHARVI — Your Life. Organized.</title>
 
   <!-- Google Fonts: Onest -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
 
   <!-- CDN Import Map for Lenis Smooth Scroll -->
   <script type="importmap">
@@ -56,7 +59,9 @@
       --header-h: 5rem;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -72,7 +77,8 @@
       scroll-behavior: auto;
     }
 
-    html.lenis, html.lenis body {
+    html.lenis,
+    html.lenis body {
       height: auto;
     }
 
@@ -101,12 +107,14 @@
       overflow: hidden !important;
     }
 
-    img, svg {
+    img,
+    svg {
       display: block;
       max-width: 100%;
     }
 
-    button, a {
+    button,
+    a {
       color: inherit;
       font-family: inherit;
       text-decoration: none;
@@ -431,7 +439,9 @@
     }
 
     @keyframes loaderWordIn {
-      to { transform: translateY(0); }
+      to {
+        transform: translateY(0);
+      }
     }
 
     .loader-track-wrap {
@@ -635,8 +645,13 @@
       transition: transform 0.45s var(--ease-expo), top 0.45s var(--ease-expo), opacity 0.25s ease;
     }
 
-    .menu-bars span:first-child { top: 1px; }
-    .menu-bars span:last-child { top: 8px; }
+    .menu-bars span:first-child {
+      top: 1px;
+    }
+
+    .menu-bars span:last-child {
+      top: 8px;
+    }
 
     .menu-toggle[aria-expanded="true"] .menu-bars span:first-child {
       top: 4.5px;
@@ -725,12 +740,29 @@
       opacity: 1;
     }
 
-    .fullscreen-menu.is-open .menu-item-wrap:nth-child(1) .menu-link { transition-delay: 0.12s; }
-    .fullscreen-menu.is-open .menu-item-wrap:nth-child(2) .menu-link { transition-delay: 0.17s; }
-    .fullscreen-menu.is-open .menu-item-wrap:nth-child(3) .menu-link { transition-delay: 0.22s; }
-    .fullscreen-menu.is-open .menu-item-wrap:nth-child(4) .menu-link { transition-delay: 0.27s; }
-    .fullscreen-menu.is-open .menu-item-wrap:nth-child(5) .menu-link { transition-delay: 0.32s; }
-    .fullscreen-menu.is-open .menu-item-wrap:nth-child(6) .menu-link { transition-delay: 0.37s; }
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(1) .menu-link {
+      transition-delay: 0.12s;
+    }
+
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(2) .menu-link {
+      transition-delay: 0.17s;
+    }
+
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(3) .menu-link {
+      transition-delay: 0.22s;
+    }
+
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(4) .menu-link {
+      transition-delay: 0.27s;
+    }
+
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(5) .menu-link {
+      transition-delay: 0.32s;
+    }
+
+    .fullscreen-menu.is-open .menu-item-wrap:nth-child(6) .menu-link {
+      transition-delay: 0.37s;
+    }
 
     .menu-link:hover {
       color: var(--text-primary);
@@ -1027,9 +1059,17 @@
     }
 
     @keyframes scrollPulse {
-      0% { transform: translateX(-100%); }
-      55% { transform: translateX(0%); }
-      100% { transform: translateX(100%); }
+      0% {
+        transform: translateX(-100%);
+      }
+
+      55% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
     }
 
     /* ==========================================================================
@@ -1462,7 +1502,7 @@
       overflow: hidden;
     }
 
-      .carousel-progress-fill {
+    .carousel-progress-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--accent), var(--accent-neon));
       width: 100%;
@@ -1849,6 +1889,7 @@
     }
   </style>
 </head>
+
 <body>
   <!-- Subtle film grain texture -->
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -1897,14 +1938,8 @@
         <a href="#download" class="btn btn-primary header-download" data-scroll-to="#download" data-magnetic>
           Download
         </a>
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-expanded="false"
-          aria-controls="fullscreen-menu"
-          aria-label="Toggle navigation menu"
-        >
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="fullscreen-menu"
+          aria-label="Toggle navigation menu">
           <span>Menu</span>
           <span class="menu-bars" aria-hidden="true">
             <span></span>
@@ -1918,7 +1953,8 @@
   <!-- ========================================================================
        FULLSCREEN MENU OVERLAY
        ======================================================================== -->
-  <div class="fullscreen-menu" id="fullscreen-menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation">
+  <div class="fullscreen-menu" id="fullscreen-menu" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-label="Site navigation">
     <div class="container menu-grid">
       <nav aria-label="Fullscreen navigation">
         <ul class="menu-list">
@@ -1962,7 +1998,8 @@
             One calm, intelligent space for your reminders, EMIs, bills, recharges, important days, and voice notes.
           </p>
         </div>
-        <a href="#download" class="btn btn-primary" data-menu-link data-scroll-to="#download" style="align-self: flex-start;">
+        <a href="#download" class="btn btn-primary" data-menu-link data-scroll-to="#download"
+          style="align-self: flex-start;">
           Get Sharvi 2.0
         </a>
         <p class="menu-aside-label" style="color: var(--text-muted);">Press ESC to close</p>
@@ -1999,14 +2036,16 @@
           <div class="hero-ctas">
             <a href="#download" class="btn btn-primary" data-scroll-to="#download" data-magnetic>
               <span>Download Sharvi</span>
-              <svg class="btn-icon btn-icon--down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M12 5v14M5 12l7 7 7-7"/>
+              <svg class="btn-icon btn-icon--down" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7" />
               </svg>
             </a>
             <a href="#features" class="btn btn-secondary" data-scroll-to="#features" data-magnetic>
               <span>Explore the App</span>
-              <svg class="btn-icon btn-icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7"/>
+              <svg class="btn-icon btn-icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </a>
           </div>
@@ -2042,27 +2081,15 @@
 
           <div class="hero-phone-wrap" data-parallax="0.06">
             <div data-tilt>
-              <div
-                class="phone-frame phone-frame--tilt"
-                data-lightbox-trigger
+              <div class="phone-frame phone-frame--tilt" data-lightbox-trigger
                 data-lightbox-title="Sharvi Home Dashboard"
-                data-lightbox-subtitle="Actual Android Application Screenshot"
-                tabindex="0"
-                role="button"
-                aria-label="Enlarge Sharvi Home Dashboard screenshot"
-                style="cursor: pointer;"
-              >
+                data-lightbox-subtitle="Actual Android Application Screenshot" tabindex="0" role="button"
+                aria-label="Enlarge Sharvi Home Dashboard screenshot" style="cursor: pointer;">
                 <div class="phone-glare" aria-hidden="true"></div>
                 <div class="phone-screen phone-screen--photo">
-                  <img
-                    src="assets/sharvi-home-dashboard.jpg"
+                  <img src="assets/sharvi-home-dashboard.jpg"
                     alt="Sharvi Android Home Dashboard showing upcoming payments, customizable widgets, and today's tasks"
-                    width="492"
-                    height="1024"
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="async"
-                  >
+                    width="492" height="1024" loading="eager" fetchpriority="high" decoding="async">
                 </div>
               </div>
             </div>
@@ -2094,20 +2121,19 @@
 
         <div class="editorial-right">
           <p class="body-lg" data-reveal>
-            Life comes with deadlines, payments, plans, and little things that are easy to forget. Sharvi brings them together, so you can focus on what matters.
+            Life comes with deadlines, payments, plans, and little things that are easy to forget. Sharvi brings them
+            together, so you can focus on what matters.
           </p>
 
           <figure class="photo-frame" data-reveal="scale">
-            <img
-              src="https://images.unsplash.com/photo-1668713239048-0746aac1fec1?auto=format&fit=crop&w=1100&q=80"
+            <img src="https://images.unsplash.com/photo-1668713239048-0746aac1fec1?auto=format&fit=crop&w=1100&q=80"
               alt="Minimalist dark workspace with an open notebook, pen, laptop, coffee, and wireless earbuds"
-              loading="lazy"
-              decoding="async"
-              onerror="this.style.display='none'"
-            >
+              loading="lazy" decoding="async" onerror="this.style.display='none'">
             <figcaption class="photo-badge">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
               </svg>
               <span>Focused Daily Flow</span>
             </figcaption>
@@ -2135,16 +2161,14 @@
           </div>
           <div class="feature-visual" data-reveal="right" data-tilt>
             <figure class="photo-frame photo-frame--feature">
-              <img
-                src="https://images.unsplash.com/photo-1743385779312-73ea241025d8?auto=format&fit=crop&w=1000&q=80"
-                alt="Open daily planner notebook with pens arranged on a dark desk"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.display='none'"
-              >
+              <img src="https://images.unsplash.com/photo-1743385779312-73ea241025d8?auto=format&fit=crop&w=1000&q=80"
+                alt="Open daily planner notebook with pens arranged on a dark desk" loading="lazy" decoding="async"
+                onerror="this.style.display='none'">
               <figcaption class="photo-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                 </svg>
                 <span>Tasks &amp; Deadlines</span>
               </figcaption>
@@ -2163,16 +2187,14 @@
           </div>
           <div class="feature-visual" data-reveal="left" data-tilt>
             <figure class="photo-frame photo-frame--feature">
-              <img
-                src="https://images.unsplash.com/photo-1556740720-776b84291f8e?auto=format&fit=crop&w=1000&q=80"
-                alt="Person making a contactless payment using a card and payment terminal"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.display='none'"
-              >
+              <img src="https://images.unsplash.com/photo-1556740720-776b84291f8e?auto=format&fit=crop&w=1000&q=80"
+                alt="Person making a contactless payment using a card and payment terminal" loading="lazy"
+                decoding="async" onerror="this.style.display='none'">
               <figcaption class="photo-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <path d="M2 10h20" />
                 </svg>
                 <span>EMIs, Bills &amp; Renewals</span>
               </figcaption>
@@ -2189,28 +2211,15 @@
             <h3 class="feature-title">Sharvi AI Assistant</h3>
             <p class="body-lg">Interact with your personal assistant to organize everyday activities.</p>
           </div>
-          <div
-            class="feature-visual feature-device-stage"
-            data-reveal="right"
-            data-tilt
-            data-lightbox-trigger
-            data-lightbox-title="Sharvi AI Assistant"
-            data-lightbox-subtitle="Actual Android Application Screenshot"
-            tabindex="0"
-            role="button"
-            aria-label="Enlarge Sharvi AI Assistant screenshot"
-          >
+          <div class="feature-visual feature-device-stage" data-reveal="right" data-tilt data-lightbox-trigger
+            data-lightbox-title="Sharvi AI Assistant" data-lightbox-subtitle="Actual Android Application Screenshot"
+            tabindex="0" role="button" aria-label="Enlarge Sharvi AI Assistant screenshot">
             <div class="phone-frame">
               <div class="phone-glare" aria-hidden="true"></div>
               <div class="phone-screen phone-screen--photo">
-                <img
-                  src="assets/sharvi-ai-assistant.jpg"
+                <img src="assets/sharvi-ai-assistant.jpg"
                   alt="Sharvi AI Assistant screen showing Ask Sharvi anything prompts for reminders, today's plan, payments this week, and quick notes"
-                  width="498"
-                  height="1024"
-                  loading="lazy"
-                  decoding="async"
-                >
+                  width="498" height="1024" loading="lazy" decoding="async">
               </div>
             </div>
             <span class="mockup-caption-pill">Sharvi AI Assistant · Click to enlarge</span>
@@ -2226,28 +2235,15 @@
             <h3 class="feature-title">Voice Commands</h3>
             <p class="body-lg">Add reminders and notes using natural voice interactions.</p>
           </div>
-          <div
-            class="feature-visual feature-device-stage"
-            data-reveal="left"
-            data-tilt
-            data-lightbox-trigger
-            data-lightbox-title="Sharvi Voice-to-Action"
-            data-lightbox-subtitle="Actual Android Application Screenshot"
-            tabindex="0"
-            role="button"
-            aria-label="Enlarge Sharvi Voice-to-Action screenshot"
-          >
+          <div class="feature-visual feature-device-stage" data-reveal="left" data-tilt data-lightbox-trigger
+            data-lightbox-title="Sharvi Voice-to-Action" data-lightbox-subtitle="Actual Android Application Screenshot"
+            tabindex="0" role="button" aria-label="Enlarge Sharvi Voice-to-Action screenshot">
             <div class="phone-frame">
               <div class="phone-glare" aria-hidden="true"></div>
               <div class="phone-screen phone-screen--photo">
-                <img
-                  src="assets/sharvi-voice-to-action.jpg"
+                <img src="assets/sharvi-voice-to-action.jpg"
                   alt="Sharvi Voice-to-Action screen with microphone prompt and natural language command suggestions"
-                  width="495"
-                  height="1024"
-                  loading="lazy"
-                  decoding="async"
-                >
+                  width="495" height="1024" loading="lazy" decoding="async">
               </div>
             </div>
             <span class="mockup-caption-pill">Voice-to-Action · Click to enlarge</span>
@@ -2265,16 +2261,14 @@
           </div>
           <div class="feature-visual" data-reveal="right" data-tilt>
             <figure class="photo-frame photo-frame--feature">
-              <img
-                src="https://images.unsplash.com/photo-1574672219063-f88fc01f2846?auto=format&fit=crop&w=1000&q=80"
-                alt="Warm candlelit celebration table with friends and family gathered in the background"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.display='none'"
-              >
+              <img src="https://images.unsplash.com/photo-1574672219063-f88fc01f2846?auto=format&fit=crop&w=1000&q=80"
+                alt="Warm candlelit celebration table with friends and family gathered in the background" loading="lazy"
+                decoding="async" onerror="this.style.display='none'">
               <figcaption class="photo-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
                 </svg>
                 <span>Birthdays &amp; Milestones</span>
               </figcaption>
@@ -2293,16 +2287,14 @@
           </div>
           <div class="feature-visual" data-reveal="left" data-tilt>
             <figure class="photo-frame photo-frame--feature">
-              <img
-                src="https://images.unsplash.com/photo-1501850305723-0bf18f354fea?auto=format&fit=crop&w=1000&q=80"
-                alt="Person holding and checking a smartphone at a clean desk"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.display='none'"
-              >
+              <img src="https://images.unsplash.com/photo-1501850305723-0bf18f354fea?auto=format&fit=crop&w=1000&q=80"
+                alt="Person holding and checking a smartphone at a clean desk" loading="lazy" decoding="async"
+                onerror="this.style.display='none'">
               <figcaption class="photo-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                 </svg>
                 <span>Timely Alerts</span>
               </figcaption>
@@ -2326,40 +2318,41 @@
 
           <div class="carousel-controls" aria-label="Showcase carousel controls">
             <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous screen">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6"/>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
               </svg>
             </button>
             <span class="carousel-status" id="carousel-status">01 / 03</span>
             <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next screen">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M9 18l6-6-6-6"/>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
               </svg>
             </button>
-            <button type="button" class="carousel-btn" id="carousel-autoplay" aria-pressed="true" aria-label="Pause automatic showcase rotation" title="Pause rotation">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <rect x="6" y="4" width="4" height="16"/>
-                <rect x="14" y="4" width="4" height="16"/>
+            <button type="button" class="carousel-btn" id="carousel-autoplay" aria-pressed="true"
+              aria-label="Pause automatic showcase rotation" title="Pause rotation">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" />
+                <rect x="14" y="4" width="4" height="16" />
               </svg>
             </button>
           </div>
         </div>
 
-        <div class="carousel-viewport" id="carousel-viewport" role="region" aria-roledescription="carousel" aria-label="Sharvi app screens" tabindex="0">
+        <div class="carousel-viewport" id="carousel-viewport" role="region" aria-roledescription="carousel"
+          aria-label="Sharvi app screens" tabindex="0">
           <div class="carousel-track" id="carousel-track">
             <!-- Slide 1: Home Dashboard -->
-            <article class="showcase-slide" data-slide-index="0" data-lightbox-trigger tabindex="0" role="button" aria-label="Enlarge Sharvi Home Dashboard screenshot">
+            <article class="showcase-slide" data-slide-index="0" data-lightbox-trigger tabindex="0" role="button"
+              aria-label="Enlarge Sharvi Home Dashboard screenshot">
               <div class="phone-frame">
                 <div class="phone-glare" aria-hidden="true"></div>
                 <div class="phone-screen phone-screen--photo">
-                  <img
-                    src="assets/sharvi-home-dashboard.jpg"
+                  <img src="assets/sharvi-home-dashboard.jpg"
                     alt="Sharvi Android Home Dashboard displaying monthly payment totals, widgets, and today's tasks"
-                    width="492"
-                    height="1024"
-                    loading="lazy"
-                    decoding="async"
-                  >
+                    width="492" height="1024" loading="lazy" decoding="async">
                 </div>
               </div>
               <div class="showcase-meta">
@@ -2372,18 +2365,14 @@
             </article>
 
             <!-- Slide 2: Sharvi AI Assistant -->
-            <article class="showcase-slide" data-slide-index="1" data-lightbox-trigger tabindex="0" role="button" aria-label="Enlarge Sharvi AI Assistant screenshot">
+            <article class="showcase-slide" data-slide-index="1" data-lightbox-trigger tabindex="0" role="button"
+              aria-label="Enlarge Sharvi AI Assistant screenshot">
               <div class="phone-frame">
                 <div class="phone-glare" aria-hidden="true"></div>
                 <div class="phone-screen phone-screen--photo">
-                  <img
-                    src="assets/sharvi-ai-assistant.jpg"
+                  <img src="assets/sharvi-ai-assistant.jpg"
                     alt="Sharvi AI Assistant screen with quick actions for reminders, daily plans, weekly payments, and notes"
-                    width="498"
-                    height="1024"
-                    loading="lazy"
-                    decoding="async"
-                  >
+                    width="498" height="1024" loading="lazy" decoding="async">
                 </div>
               </div>
               <div class="showcase-meta">
@@ -2396,18 +2385,14 @@
             </article>
 
             <!-- Slide 3: Voice-to-Action -->
-            <article class="showcase-slide" data-slide-index="2" data-lightbox-trigger tabindex="0" role="button" aria-label="Enlarge Sharvi Voice-to-Action screenshot">
+            <article class="showcase-slide" data-slide-index="2" data-lightbox-trigger tabindex="0" role="button"
+              aria-label="Enlarge Sharvi Voice-to-Action screenshot">
               <div class="phone-frame">
                 <div class="phone-glare" aria-hidden="true"></div>
                 <div class="phone-screen phone-screen--photo">
-                  <img
-                    src="assets/sharvi-voice-to-action.jpg"
-                    alt="Sharvi Voice-to-Action screen with natural speech capture and command examples"
-                    width="495"
-                    height="1024"
-                    loading="lazy"
-                    decoding="async"
-                  >
+                  <img src="assets/sharvi-voice-to-action.jpg"
+                    alt="Sharvi Voice-to-Action screen with natural speech capture and command examples" width="495"
+                    height="1024" loading="lazy" decoding="async">
                 </div>
               </div>
               <div class="showcase-meta">
@@ -2497,7 +2482,8 @@
           MAKE ROOM FOR WHAT MATTERS.
         </h2>
         <p class="body-lg" style="max-width: 40rem;" data-reveal>
-          From everyday reminders to important payments, Sharvi helps bring the moving parts of life into one organized space.
+          From everyday reminders to important payments, Sharvi helps bring the moving parts of life into one organized
+          space.
         </p>
         <!-- Optional future container for verified user testimonials when supplied -->
       </div>
@@ -2516,17 +2502,12 @@
           </p>
 
           <div class="download-action-wrap" data-reveal>
-            <a
-              href="#download"
-              id="apk-download-btn"
-              class="btn btn-primary"
-              data-magnetic
-              download
-            >
-              <svg class="btn-icon btn-icon--down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
+            <a href="#download" id="apk-download-btn" class="btn btn-primary" data-magnetic download>
+              <svg class="btn-icon btn-icon--down" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
               <span>Download Sharvi 2.0 for Android</span>
             </a>
@@ -2534,7 +2515,8 @@
             <span class="download-meta">Android application · APK download</span>
 
             <div class="apk-config-notice" id="apk-config-notice" hidden role="status">
-              <strong>APK link not configured yet.</strong> Set <code>APK_DOWNLOAD_URL</code> at the top of the script in <code>index.html</code> (supports direct APK links or Google Drive direct-download URLs).
+              <strong>APK link not configured yet.</strong> Set <code>APK_DOWNLOAD_URL</code> at the top of the script
+              in <code>index.html</code> (supports direct APK links or Google Drive direct-download URLs).
             </div>
           </div>
         </div>
@@ -2589,10 +2571,12 @@
   <!-- ========================================================================
        FULLSCREEN SCREENSHOT LIGHTBOX
        ======================================================================== -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="lightbox-title">
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close enlarged view">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M18 6L6 18M6 6l12 12"/>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" />
       </svg>
     </button>
 
@@ -2622,7 +2606,7 @@
      *   "https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing"
      *   the helper below automatically converts it to a direct-download URL.
      */
-    const APK_DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=1u-sDAC9Mp-3vhHi4o4cUgp7YC6OStKyq";
+    const APK_DOWNLOAD_URL = "https://drive.google.com/file/d/1910pX1U7CK-LBMlczsn77rUuAV5Gz2WY/view?usp=drive_link";
 
     /**
      * Real Sharvi App Assets (used in hero, features, and showcase).
@@ -2633,7 +2617,6 @@
       aiAssistant: "assets/sharvi-ai-assistant.jpg",
       voiceToAction: "assets/sharvi-voice-to-action.jpg"
     };
-
     /**
      * Helper: Normalizes direct APK links and converts Google Drive sharing URLs
      * into direct-download URLs so users aren't sent to a Drive preview page.
@@ -3326,4 +3309,5 @@
     });
   </script>
 </body>
+
 </html>
